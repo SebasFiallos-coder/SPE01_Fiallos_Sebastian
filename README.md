@@ -2,7 +2,7 @@
 
 ## Preguntas de Reflexión
 ### 1. ¿En qué momento exacto del reto su proceso pasó del estado Running a Asleep?
-Exactamente cuando el programa eejcuta la función pause() dentro del bucle while en el main. Ahí se suspende y espera una señal.
+Exactamente cuando el programa ejecuta la función pause() dentro del bucle while en el main. Ahí se suspende y espera una señal.
 ### 2. ¿Qué ocurre si elimina la línea alarm(1) de dentro de la función manejadora? ¿Por qué sucede esto?
 El programa imprime el primer segundo y luego se queda congelado para siempre. Esto pasa porque alarm() solo envía una única señal SIGALARM; si no se vuelve a programar dentro del manejador, el pause() se queda esperando una alarma que nunca volverá a sonar.
 ### 3. ¿Por qué cree que es necesario declarar la variable global como volatile?
