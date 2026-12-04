@@ -1,29 +1,35 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <signal.h>
-#include <unistd.h>
+#include <windows.h>
 
-volatile sig_atomic_t tiempo;
+volatile int tiempo;
 
-void mi_manejador(int s) {
+void CALLBACK mi_manejador(HWND hwnd, UINT uMsg, UINT_PTR idEvent, DWORD dwTime) {
     if (tiempo > 0) {
         printf("Faltan %d segundos...\n", tiempo);
+        fflush(stdout);
         tiempo--;
-        alarm(1);
     } else {
         printf("BOOM\n");
-        exit(0);
+        PostQuitMessage(0);
     }
 }
 
 int main(int argc, char *argv[]) {
-    tiempo = atoi(argv[1]);
-    signal(SIGALRM, mi_manejador);
-    alarm(1);
+    if (argc < 2) {
+        printf("Uso: %s <segundos>\n", argv[0]);
+        return 1;
+    }
 
-    while (1) {
-        pause();
+    tiempo = atoi(argv[1]);
+    SetTimer(NULL, 1, 1000, mi_manejador);
+
+    MSG msg;
+    while (GetMessage(&msg, NULL, 0, 0)) {
+        TranslateMessage(&msg);
+        DispatchMessage(&msg);
     }
 
     return 0;
 }
+
